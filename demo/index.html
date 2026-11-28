@@ -123,7 +123,8 @@ function openKey(name){
   return name + '-' + Date.now().toString(36);
 }
 // Same document into BOTH editors. The .docx is fetched same-origin, pushed
-// to the World-Office docserver via the /wo-demo/api/ proxy (nginx), then the
+// (the WO side is the Leptos port under /demo/wo/, booted with ?doc= pointing at
+// the same file; no docserver upload is involved anymore)
 // WO editor boots on it through its file_id URL parameter.
 async function openCompare(name){
   document.getElementById('pick').style.display = 'none';
@@ -158,15 +159,11 @@ async function openCompare(name){
   try {
     var res = await fetch('/demo/files/' + name);
     if (!res.ok) throw new Error('fetch ' + name + ': ' + res.status);
-    var buf = await res.arrayBuffer();
-    var up = await fetch('/wo-demo/api/upload?filename=' + encodeURIComponent(name), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
-      body: buf
-    });
-    if (!up.ok) throw new Error('upload: ' + up.status);
-    frame.src = 'https://editor.cloud.graphwiz.ai/word/?file_id=' + encodeURIComponent(name) +
-                '&file_name=' + encodeURIComponent(name) + '&UI_LLCC=de-DE';
+    await res.arrayBuffer(); // probe fetch: the file exists and is fetchable for ?doc=
+    // The Leptos ribbon port (demo/wo/), booted with the SAME file OO edits: ?doc=<url>.
+    // Same origin as this page — no upload to the docserver needed for the WO side, and
+    // the port renders the actual document instead of the React build's baked demo.docx.
+    frame.src = '/demo/wo/?doc=' + encodeURIComponent('/demo/files/' + name);
     frame.onload = function(){
       frame.style.display = 'block';
       load.style.display = 'none';
