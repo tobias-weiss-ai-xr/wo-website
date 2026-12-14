@@ -160,7 +160,7 @@ async function openCompare(name){
     var res = await fetch('/demo/files/' + name);
     if (!res.ok) throw new Error('fetch ' + name + ': ' + res.status);
     await res.arrayBuffer(); // probe fetch: the file exists and is fetchable for ?doc=
-    // The word-dom app (demo/wo/), booted with the SAME file OO edits: ?doc=<url>.
+    // The word-dom app (demo/word-dom/), booted with the SAME file OO edits: ?doc=<url>.
     // Same origin as this page — no upload to the docserver needed for the WO side, and
     // the port renders the actual document instead of the React build's baked demo.docx.
     frame.src = '/demo/word-dom/?doc=' + encodeURIComponent('/demo/files/' + name);
