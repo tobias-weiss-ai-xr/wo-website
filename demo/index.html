@@ -123,7 +123,7 @@ function openKey(name){
   return name + '-' + Date.now().toString(36);
 }
 // Same document into BOTH editors. The .docx is fetched same-origin, pushed
-// (the WO side is the Leptos port under /demo/wo/, booted with ?doc= pointing at
+// (the WO side is the Leptos port under /demo/word-dom/, booted with ?doc= pointing at
 // the same file; no docserver upload is involved anymore)
 // WO editor boots on it through its file_id URL parameter.
 async function openCompare(name){
@@ -160,10 +160,10 @@ async function openCompare(name){
     var res = await fetch('/demo/files/' + name);
     if (!res.ok) throw new Error('fetch ' + name + ': ' + res.status);
     await res.arrayBuffer(); // probe fetch: the file exists and is fetchable for ?doc=
-    // The Leptos ribbon port (demo/wo/), booted with the SAME file OO edits: ?doc=<url>.
+    // The word-dom app (demo/wo/), booted with the SAME file OO edits: ?doc=<url>.
     // Same origin as this page — no upload to the docserver needed for the WO side, and
     // the port renders the actual document instead of the React build's baked demo.docx.
-    frame.src = '/demo/wo/?doc=' + encodeURIComponent('/demo/files/' + name);
+    frame.src = '/demo/word-dom/?doc=' + encodeURIComponent('/demo/files/' + name);
     frame.onload = function(){
       frame.style.display = 'block';
       load.style.display = 'none';
