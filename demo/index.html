@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>World-Office Testumgebung — Editor-Vergleich</title>
+<title>World-Office Testumgebung: Editor-Vergleich</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/favicon.ico">
 <style>
@@ -59,21 +59,21 @@ footer a{color:var(--muted)}
   </div>
   <div>
     <span class="badge">anonym</span>
-    <span class="badge">nichts wird gespeichert</span>
+    <span class="badge">keine Datenspeicherung</span>
     <span class="badge gold">eigener Rust-Stack</span>
   </div>
 </header>
 
 <main>
   <h1>Editor-Vergleich <span class="new">Side-by-Side</span></h1>
-  <p class="sub">Dasselbe Dokument — einmal in der OnlyOffice-Referenz-Engine, daneben im eigenen World-Office-Editor (Rust-Stack). Dokument wählen, beide Editoren laden dasselbe .docx. Änderungen bleiben sitzungslokal, es wird nichts gespeichert.</p>
+  <p class="sub">Dasselbe Dokument in zwei Editoren: einmal in der OnlyOffice-Referenz-Engine, daneben im eigenen World-Office-Editor (Rust-Stack). Dokument auswählen; beide Editoren laden dieselbe .docx-Datei. Änderungen bleiben sitzungslokal, eine Speicherung findet nicht statt.</p>
 
   <div class="pick" id="pick">
     <div class="file" onclick="openCompare('Bericht.docx')" role="button" tabindex="0">
-      <span class="ico">📝</span><h3>Bericht.docx</h3><p>Einführungsdokument — in beiden Editoren gleichzeitig öffnen.</p>
+      <span class="ico">📝</span><h3>Bericht.docx</h3><p>Einführungsdokument zum gleichzeitigen Öffnen in beiden Editoren.</p>
     </div>
     <div class="file" onclick="openCompare('Notizen.docx')" role="button" tabindex="0">
-      <span class="ico">🗒️</span><h3>Notizen.docx</h3><p>Freies Notizblatt — Formatierung, Listen und Tabellen testen.</p>
+      <span class="ico">🗒️</span><h3>Notizen.docx</h3><p>Freies Notizblatt zum Testen von Formatierung, Listen und Tabellen.</p>
     </div>
   </div>
 
@@ -95,7 +95,7 @@ footer a{color:var(--muted)}
   </div>
 
   <h2>World-Office-Editoren einzeln öffnen</h2>
-  <p class="sub">Für den Full-Screen-Test eines einzelnen Editors (mit eingebautem Demo-Dokument):</p>
+  <p class="sub">Für den Full-Screen-Test eines einzelnen Editors (inklusive Demo-Dokument):</p>
   <div class="solo">
     <a href="https://editor.cloud.graphwiz.ai/word/" target="_blank" rel="noopener">📝 Text</a>
     <a href="https://editor.cloud.graphwiz.ai/sheet/" target="_blank" rel="noopener">📊 Tabellen</a>
@@ -116,7 +116,7 @@ footer a{color:var(--muted)}
 
 <script src="https://world-office-demo.graphwiz.ai/web-apps/apps/api/documents/api.js"></script>
 <script>
-// Doc key is unique per open — every click gets a pristine copy of the
+// Doc key is unique per open; every click gets a pristine copy of the
 // document (no cross-session "Version wurde geändert" conflicts). The OO
 // container purge cleans the storage periodically.
 function openKey(name){
@@ -169,7 +169,7 @@ async function openCompare(name){
       load.style.display = 'none';
     };
   } catch (e) {
-    load.textContent = 'World-Office-Editor konnte nicht geladen werden (' + e.message + ') — im eigenen Tab öffnen: ' + name;
+    load.textContent = 'World-Office-Editor konnte nicht geladen werden (' + e.message + '). Im eigenen Tab öffnen: ' + name;
   }
 }
 </script>

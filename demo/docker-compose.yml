@@ -1,10 +1,10 @@
-# World-Office public demo sandbox — ephemeral, resource-capped, anonymous.
+# World-Office public demo sandbox: ephemeral, resource-capped, anonymous.
 # Engine: upstream OnlyOffice Document Server (the basis of the World-Office fork)
 # until the fork publishes its own container images (codeberg.org/world-office/* is empty).
 #
 # "No harm" properties:
 #   - container-local storage only: all documents vanish on `docker compose down`
-#   - mem capped 3G (no swap), 2 CPUs, high OOM score — demo is the preferred victim
+#   - mem capped 3G (no swap), 2 CPUs, high OOM score; demo is the preferred victim
 #   - JWT disabled: there are no credentials to protect; anonymous by design
 #   - traefik rate limit in front of the public router
 #   - example app enabled so visitors land on clickable sample docs
