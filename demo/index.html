@@ -141,6 +141,19 @@ document.querySelectorAll('.pick .file').forEach(function(el){
 document.querySelectorAll('.solo a').forEach(function(a){
   a.addEventListener('click', function(){ /* plain links: they navigate */ });
 });
+
+// show the side-by-side immediately — the comparison IS the page.
+// DocsAPI comes from the OO deployment's api.js (synchronous script tag above);
+// if that host is unreachable, say so instead of dying silently.
+function boot(){
+  if (typeof DocsAPI === 'undefined') {
+    document.getElementById('wo-load').textContent =
+      'Die Vergleichsansicht konnte nicht geladen werden — der Referenz-Editor ist gerade nicht erreichbar. Der World-Office-Editor läuft unabhängig: oben "World-Office direkt öffnen".';
+    return;
+  }
+  openCompare('demo.docx');
+}
+boot();
 </script>
 </body>
 </html>
