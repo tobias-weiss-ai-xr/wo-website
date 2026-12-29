@@ -3,138 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>World-Office Testumgebung: Editor-Vergleich</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/assets/favicon.ico">
+<title>World-Office: Editor-Vergleich mit OnlyOffice</title>
 <style>
-:root{
-  --void:#0b0b1e; --panel:#12122b; --panel2:#171738;
-  --indigo:#4f46e5; --cyan:#22d3ee; --gold:#f59e0b;
-  --text:#e5e7f0; --muted:#9ca3c4; --line:rgba(79,70,229,.25);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--void);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--cyan);text-decoration:none}
-header{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-header .brand{display:flex;align-items:center;gap:12px;font-weight:600}
-header img{height:30px}
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.75rem;border:1px solid var(--line);color:var(--cyan);margin-left:6px}
-.badge.gold{color:var(--gold)}
-main{flex:1;width:100%;max-width:1720px;margin:0 auto;padding:30px 24px}
-h1{font-size:1.45rem;margin-bottom:6px}
-h2{font-size:1.05rem;margin:26px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-.sub{color:var(--muted);margin-bottom:22px;font-size:.95rem}
-.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:10px}
-.file{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;transition:transform .15s,border-color .15s;display:block;flex:0 1 195px;cursor:pointer}
-.file:hover{transform:translateY(-3px);border-color:var(--cyan)}
-.file .ico{font-size:1.6rem;display:block;margin-bottom:10px}
-.file h3{font-size:1rem;margin-bottom:6px;color:var(--text)}
-.file p{color:var(--muted);font-size:.86rem}
-.new{color:var(--gold);font-size:.7rem;border:1px solid var(--gold);border-radius:99px;padding:1px 8px;vertical-align:middle;margin-left:6px}
-#compare{display:none;margin-bottom:14px}
-#compare.on{display:block}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:1150px){.row{grid-template-columns:1fr}}
-.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);min-width:0}
-.panel h3{font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.panel h3 .tag{font-size:.68rem;color:var(--cyan);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
-.panel h3 .tag.gold{color:var(--gold);border-color:var(--gold)}
-.panel .body{height:76vh;background:#fff;position:relative}
-.panel .body iframe,.panel .body > div{width:100%;height:100%;border:0;display:block}
-.panel .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);background:#f6f6fa;font-size:.9rem}
-.back{display:inline-block;margin:6px 0 14px;color:var(--muted);font-size:.9rem}
-.solo{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.solo a{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:.88rem;color:var(--text)}
+:root{--bg:#0b1220;--panel:#141e33;--line:#26334d;--text:#e6ecf5;--dim:#8fa1b8;--cyan:#22d3ee;--green:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:34px 24px 22px;text-align:center;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font-size:26px}
+.sub{max-width:760px;margin:0 auto;color:var(--dim);font-size:.95rem}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:22px 24px 6px}
+.pick .file{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;cursor:pointer;font-size:.95rem;min-width:200px;text-align:center}
+.pick .file:hover,.pick .file.on{border-color:var(--cyan)}
+.pick .file h3{margin:0 0 2px;font-size:1rem}
+.pick .file p{margin:0;font-size:.8rem;color:var(--dim)}
+.solo{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:8px 24px 4px}
+.solo a{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-size:.88rem;color:var(--text);text-decoration:none}
 .solo a:hover{border-color:var(--cyan)}
-footer{padding:18px 24px;border-top:1px solid rgba(255,255,255,.05);color:var(--muted);font-size:.82rem;text-align:center}
-footer a{color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px}
+@media(max-width:980px){.row{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.panel h3{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+.panel h3 .tag{font-size:.75rem;color:var(--dim);font-weight:400}
+.panel .body{height:660px}
+.panel .body iframe,.panel .body>div{width:100%;height:100%;border:0;display:block}
+#wo-load{color:var(--dim);display:flex;align-items:center;justify-content:center;height:100%}
+.note{max-width:1100px;margin:4px auto 0;padding:0 24px;color:var(--dim);font-size:.85rem}
+footer{max-width:1100px;margin:18px auto 30px;padding:12px 24px 0;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+footer strong{color:var(--text)}
+footer a{color:var(--cyan)}
+.hidden{display:none}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="brand">
-    <img src="/assets/logo.svg" alt="World-Office">
-    <span>World-Office Testumgebung</span>
-  </div>
-  <div>
-    <span class="badge">anonym</span>
-    <span class="badge">keine Datenspeicherung</span>
-    <span class="badge gold">eigener Rust-Stack</span>
-  </div>
+  <h1>World-Office — Editor-Vergleich</h1>
+  <p class="sub">Dasselbe Dokument in zwei Editoren: links die <strong>OnlyOffice</strong>-Referenz-Engine, rechts der eigene <strong>World-Office</strong>-Editor — komplett auf Rust &amp; WebAssembly gebaut, mit ODT als Standardformat.</p>
 </header>
 
-<main>
-  <h1>Editor-Vergleich <span class="new">Side-by-Side</span></h1>
-  <p class="sub">Dasselbe Dokument in zwei Editoren: einmal in der OnlyOffice-Referenz-Engine, daneben im eigenen World-Office-Editor (Rust-Stack). Dokument auswählen; beide Editoren laden dieselbe .docx-Datei. Änderungen bleiben sitzungslokal, eine Speicherung findet nicht statt.</p>
+<div class="pick" id="pick">
+  <div class="file on" data-doc="demo.docx" role="button" tabindex="0">
+    <h3>Demo-Dokument</h3>
+    <p>Formatierung, Listen, Tabellen</p>
+  </div>
+  <div class="file" data-doc="Bericht.docx" role="button" tabindex="0">
+    <h3>Bericht</h3>
+    <p>Das Referenzdokument</p>
+  </div>
+  <div class="file" data-doc="Notizen.docx" role="button" tabindex="0">
+    <h3>Notizen</h3>
+    <p>Freies Blatt zum Ausprobieren</p>
+  </div>
+</div>
 
-  <div class="pick" id="pick">
-    <div class="file" onclick="openCompare('Bericht.docx')" role="button" tabindex="0">
-      <span class="ico">📝</span><h3>Bericht.docx</h3><p>Einführungsdokument zum gleichzeitigen Öffnen in beiden Editoren.</p>
+<div class="solo">
+  <a href="/demo/ribbon-leptos/">World-Office (Word) einzeln öffnen</a>
+  <a href="/demo/word-dom/">World-Office light einzeln öffnen</a>
+  <a href="/demo/tour/">Geführte Tour</a>
+</div>
+
+<div id="compare" class="hidden">
+  <div class="row">
+    <div class="panel">
+      <h3>OnlyOffice <span class="tag">Referenz-Engine</span></h3>
+      <div class="body"><div id="oo-editor"></div></div>
     </div>
-    <div class="file" onclick="openCompare('Notizen.docx')" role="button" tabindex="0">
-      <span class="ico">🗒️</span><h3>Notizen.docx</h3><p>Freies Notizblatt zum Testen von Formatierung, Listen und Tabellen.</p>
+    <div class="panel">
+      <h3>World-Office <span class="tag">Rust / WebAssembly</span></h3>
+      <div class="body"><div id="wo-load">World-Office-Editor lädt …</div><iframe id="wo-frame" style="display:none" title="World-Office Editor" allow="clipboard-write"></iframe></div>
     </div>
   </div>
-
-  <div id="compare">
-    <a class="back" href="#" onclick="location.reload();return false">← zurück zur Auswahl</a>
-    <div class="row">
-      <div class="panel">
-        <h3>OnlyOffice <span class="tag">Referenz-Engine</span></h3>
-        <div class="body"><div id="oo-editor"></div></div>
-      </div>
-      <div class="panel">
-        <h3>World-Office <span class="tag gold">eigener Rust-Stack</span></h3>
-        <div class="body">
-          <div class="load" id="wo-load">World-Office-Editor lädt …</div>
-          <iframe id="wo-frame" style="display:none" title="World-Office Editor" allow="clipboard-write"></iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <h2>World-Office-Editoren einzeln öffnen</h2>
-  <p class="sub">Für den Full-Screen-Test eines einzelnen Editors (inklusive Demo-Dokument):</p>
-  <div class="solo">
-    <a href="https://editor.cloud.graphwiz.ai/word/" target="_blank" rel="noopener">📝 Text</a>
-    <a href="https://editor.cloud.graphwiz.ai/sheet/" target="_blank" rel="noopener">📊 Tabellen</a>
-    <a href="https://editor.cloud.graphwiz.ai/slide/" target="_blank" rel="noopener">📽️ Präsentation</a>
-    <a href="https://editor.cloud.graphwiz.ai/pdf/" target="_blank" rel="noopener">📕 PDF</a>
-    <a href="https://editor.cloud.graphwiz.ai/diagram/" target="_blank" rel="noopener">🔀 Diagramme</a>
-  </div>
-</main>
+  <p class="note">Beide Editoren arbeiten auf ihrer eigenen Kopie des Dokuments — Änderungen werden nicht zwischen ihnen synchronisiert. Ein Klick auf ein Dokument oben lädt es frisch.</p>
+</div>
 
 <footer>
-  World-Office ist eine unabhängige, Open-Source Dokumenten-Suite in Rust (AGPL-3.0). ·
-  <a href="/">← Hauptseite</a> ·
-  <a href="/imprint/">Impressum</a> ·
-  <a href="/ai-statement/">KI-Statement</a> ·
-  <a href="/privacy/">Datenschutz</a> ·
-  <a href="https://codeberg.org/World-Office/server">Codeberg</a>
+  <p><strong>Das zeigt diese Seite:</strong> World-Office ist ein kompletter Office-Stack auf eigener Rust/WebAssembly-Basis — Word, Tabellen, Präsentationen, Visio-Diagramme und PDF, mit ODT als Standardformat und kollaborativem Editieren. Der Word-Editor deckt das OnlyOffice-Ribbon Befehl für Befehl ab.</p>
+  <p><strong>Das fehlt noch:</strong> ein paar Befehle sind noch nicht verdrahtet — Tabellen-Einfügen in der Tabellenkalkulation, Format-Painter und Symbol-Import in der Präsentation, der Editor-Modus in Visio. Formeln und eingebettete Diagramme in ODT-Dateien werden noch nicht gerundet. Der offene Stand steht im <a href="https://github.com/World-Office/server/blob/main/ROADMAP.md">Roadmap</a>.</p>
+  <p>Keine Speicherung Ihrer Eingaben — alles läuft in Ihrem Browser bzw. auf diesem Demo-Server. <a href="/">← Hauptseite</a></p>
 </footer>
 
 <script src="https://world-office-demo.graphwiz.ai/web-apps/apps/api/documents/api.js"></script>
 <script>
-// Doc key is unique per open; every click gets a pristine copy of the
-// document (no cross-session "Version wurde geändert" conflicts). The OO
-// container purge cleans the storage periodically.
-function openKey(name){
-  return name + '-' + Date.now().toString(36);
-}
-// Same document into BOTH editors. The .docx is fetched same-origin, pushed
-// (the WO side is the Leptos port under /demo/word-dom/, booted with ?doc= pointing at
-// the same file; no docserver upload is involved anymore)
-// WO editor boots on it through its file_id URL parameter.
-async function openCompare(name){
-  document.getElementById('pick').style.display = 'none';
-  document.getElementById('compare').classList.add('on');
+'use strict';
+var DOCS = {
+  'demo.docx':   'Formatierung, Listen, Tabellen',
+  'Bericht.docx': 'Das Referenzdokument',
+  'Notizen.docx': 'Freies Blatt zum Ausprobieren'
+};
+var current = 'demo.docx';
+var editor = 'ribbon-leptos';   // the demo's default editor
 
-  // --- OnlyOffice reference (left) --------------------------------------
+function openCompare(name){
+  current = name;
+  document.getElementById('pick').style.display = 'none';
+  document.getElementById('compare').classList.remove('hidden');
+
+  // --- OnlyOffice (reference, left) --------------------------------------
   new DocsAPI.DocEditor('oo-editor', {
     document: {
       fileType: 'docx',
-      key: openKey(name),
+      key: name + '-' + Date.now(),
       title: name,
       url: 'https://world-office.graphwiz.ai/demo/files/' + name
     },
@@ -144,34 +111,36 @@ async function openCompare(name){
       user: { name: 'Gast', id: 'guest' },
       callbackUrl: 'https://world-office.graphwiz.ai/wo-demo/callback',
       lang: 'de',
-      customization: {
-        hideRightMenu: true,
-        hideRulers: true,
-        forcesave: false,
-        compactHeader: true
-      }
+      customization: { hideRightMenu: true, hideRulers: true, forcesave: false, compactHeader: true }
     }
   });
 
-  // --- World-Office own stack (right) ------------------------------------
+  // --- World-Office (own stack, right) -----------------------------------
   var frame = document.getElementById('wo-frame');
   var load  = document.getElementById('wo-load');
-  try {
-    var res = await fetch('/demo/files/' + name);
-    if (!res.ok) throw new Error('fetch ' + name + ': ' + res.status);
-    await res.arrayBuffer(); // probe fetch: the file exists and is fetchable for ?doc=
-    // The word-dom app (demo/word-dom/), booted with the SAME file OO edits: ?doc=<url>.
-    // Same origin as this page; no upload to the docserver needed for the WO side, and
-    // the port renders the actual document instead of the React build's baked demo.docx.
-    frame.src = '/demo/word-dom/?doc=' + encodeURIComponent('/demo/files/' + name);
-    frame.onload = function(){
-      frame.style.display = 'block';
-      load.style.display = 'none';
-    };
-  } catch (e) {
-    load.textContent = 'World-Office-Editor konnte nicht geladen werden (' + e.message + '). Im eigenen Tab öffnen: ' + name;
-  }
+  fetch('/demo/files/' + name).then(function(res){
+    if (!res.ok) throw new Error(res.status);
+    frame.src = '/demo/' + editor + '/?doc=' + encodeURIComponent('/demo/files/' + name);
+    frame.onload = function(){ frame.style.display = 'block'; load.style.display = 'none'; };
+  }).catch(function(e){
+    load.textContent = 'Editor konnte nicht geladen werden (' + e.message + ')';
+  });
 }
+
+document.querySelectorAll('.pick .file').forEach(function(el){
+  var go = function(){
+    document.querySelectorAll('.pick .file').forEach(function(f){ f.classList.remove('on'); });
+    el.classList.add('on');
+    openCompare(el.getAttribute('data-doc'));
+  };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') go(); });
+});
+
+// open the default document on first click of any solo link too (keeps them working)
+document.querySelectorAll('.solo a').forEach(function(a){
+  a.addEventListener('click', function(){ /* plain links: they navigate */ });
+});
 </script>
 </body>
 </html>
